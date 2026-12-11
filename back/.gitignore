@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+/.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+hs_err_pid*
