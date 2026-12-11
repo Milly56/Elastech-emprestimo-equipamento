@@ -45,17 +45,13 @@ Abra `http://localhost:5173`. A URL da API é configurada por `VITE_API_URL`; lo
 
 ## Deploy da API no Render
 
-1. Envie o repositório ao GitHub e, no Render, crie um **Web Service** conectado a ele.
-2. Configure **Root Directory** como `back`. O Render deve detectar o Dockerfile existente nessa pasta; use o ambiente **Docker**.
-3. Configure as variáveis de ambiente:
+O arquivo [`render.yaml`](./render.yaml) configura um Blueprint para criar a API como Web Service Docker usando `back/`, no plano gratuito, e deixa o console do H2 desativado.
 
-   | Variável | Valor |
-   | --- | --- |
-   | `CORS_ORIGEM` | Origem do front publicado, por exemplo `https://seu-front.vercel.app` |
-   | `SPRING_H2_CONSOLE_ENABLED` | `false` (recomendado no deploy) |
+1. Envie o repositório ao GitHub e, no Render, escolha **New → Blueprint** e conecte o repositório. O Render encontrará `render.yaml` na raiz e usará o Dockerfile de `back/`.
+2. Depois da criação, abra as variáveis de ambiente do serviço e defina `CORS_ORIGEM` com a origem exata do front publicado, por exemplo `https://seu-front.vercel.app`. Essa variável é solicitada no painel e não fica gravada no repositório.
+3. Faça o deploy e copie a URL pública gerada pelo Render, por exemplo `https://equipgest-api.onrender.com`.
 
-   Se precisar permitir mais de uma origem, separe-as por vírgula e sem barra final, por exemplo: `https://seu-front.vercel.app,http://localhost:5173`. O Render fornece a variável `PORT`; a API já está configurada para usá-la.
-4. Faça o deploy e copie a URL pública gerada pelo Render, por exemplo `https://equipgest-api.onrender.com`.
+Se precisar permitir mais de uma origem, separe-as por vírgula e sem barra final, por exemplo: `https://seu-front.vercel.app,http://localhost:5173`. O Render fornece a variável `PORT`; a API já está configurada para usá-la.
 
 O serviço gratuito do Render pode entrar em suspensão e demorar para responder ao primeiro acesso após ficar inativo. Como o banco é H2 em memória, os dados não são persistentes e podem desaparecer ao reiniciar ou publicar uma nova versão.
 

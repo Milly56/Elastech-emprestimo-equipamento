@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: equipgest-api
+    runtime: docker
+    plan: free
+    rootDir: back
+    envVars:
+      - key: CORS_ORIGEM
+        sync: false
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
