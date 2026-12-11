@@ -11,6 +11,9 @@ export default function DataTable({
   onRetry,
   emptyMessage = 'Nenhum registro encontrado.',
 }) {
+  const safeColumns = Array.isArray(columns) ? columns : []
+  const safeRows = Array.isArray(rows) ? rows : []
+
   if (loading) {
     return (
       <div className="flex min-h-56 flex-col items-center justify-center gap-3 text-muted" role="status">
@@ -28,7 +31,7 @@ export default function DataTable({
       </div>
     )
   }
-  if (rows.length === 0) {
+  if (safeRows.length === 0) {
     return (
       <div className="flex min-h-56 items-center justify-center px-6 text-center text-sm text-muted">
         {emptyMessage}
@@ -41,7 +44,7 @@ export default function DataTable({
       <table className="w-full min-w-[680px] border-collapse text-left">
         <thead>
           <tr className="border-b border-line bg-page/70">
-            {columns.map((column) => (
+            {safeColumns.map((column) => (
               <th
                 key={column.header}
                 scope="col"
@@ -53,7 +56,7 @@ export default function DataTable({
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
-          {rows.map((row, index) => (
+          {safeRows.map((row, index) => (
             <tr
               key={row[rowKey] ?? index}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
@@ -70,7 +73,7 @@ export default function DataTable({
               tabIndex={onRowClick ? 0 : undefined}
               className={onRowClick ? 'cursor-pointer transition hover:bg-page/70 focus:bg-page/70' : ''}
             >
-              {columns.map((column) => (
+              {safeColumns.map((column) => (
                 <td
                   key={column.header}
                   className={`px-5 py-4 text-sm text-ink ${column.cellClassName ?? ''}`}

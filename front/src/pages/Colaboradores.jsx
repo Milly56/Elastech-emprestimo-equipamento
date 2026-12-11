@@ -11,12 +11,13 @@ import useFetch from '../hooks/useFetch.js'
 export default function Colaboradores() {
   const { data, loading, error, reload } = useFetch(colaboradoresApi.listar, [])
   const [busca, setBusca] = useState('')
+  const listaColaboradores = Array.isArray(data) ? data : []
   const rows = useMemo(
     () =>
-      (data ?? []).filter((item) =>
+      listaColaboradores.filter((item) =>
         `${item.nome} ${item.email}`.toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR')),
       ),
-    [data, busca],
+    [listaColaboradores, busca],
   )
   const columns = [
     { header: 'ID', render: (item) => <span className="font-semibold text-muted">#{item.id}</span> },

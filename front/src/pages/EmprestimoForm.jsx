@@ -21,6 +21,8 @@ export default function EmprestimoForm() {
   const toast = useToast()
   const erroCarga = colaboradores.error || equipamentos.error
   const carregando = colaboradores.loading || equipamentos.loading
+  const listaColaboradores = Array.isArray(colaboradores.data) ? colaboradores.data : []
+  const listaEquipamentos = Array.isArray(equipamentos.data) ? equipamentos.data : []
 
   function atualizarCampo(event) {
     setForm((atual) => ({ ...atual, [event.target.name]: event.target.value }))
@@ -73,15 +75,15 @@ export default function EmprestimoForm() {
           <FormField id="colaboradorId" label="Colaborador" required error={errors.colaboradorId}>
             <select id="colaboradorId" name="colaboradorId" value={form.colaboradorId} onChange={atualizarCampo} className={inputClasses} aria-invalid={Boolean(errors.colaboradorId)} aria-describedby={errors.colaboradorId ? 'colaboradorId-error' : undefined}>
               <option value="">Selecione um colaborador</option>
-              {(colaboradores.data ?? []).map((item) => <option key={item.id} value={item.id}>{item.nome} · {item.email}</option>)}
+              {listaColaboradores.map((item) => <option key={item.id} value={item.id}>{item.nome} · {item.email}</option>)}
             </select>
           </FormField>
           <FormField id="equipamentoId" label="Equipamento" required error={errors.equipamentoId}>
             <select id="equipamentoId" name="equipamentoId" value={form.equipamentoId} onChange={atualizarCampo} className={inputClasses} aria-invalid={Boolean(errors.equipamentoId)} aria-describedby={errors.equipamentoId ? 'equipamentoId-error' : undefined}>
               <option value="">Selecione um equipamento disponível</option>
-              {(equipamentos.data ?? []).map((item) => <option key={item.id} value={item.id}>{item.patrimonio} · {item.nome} ({rotuloTipo(item.tipo)})</option>)}
+              {listaEquipamentos.map((item) => <option key={item.id} value={item.id}>{item.patrimonio} · {item.nome} ({rotuloTipo(item.tipo)})</option>)}
             </select>
-            {equipamentos.data?.length === 0 && <p className="text-sm text-warning-text">Não há equipamentos disponíveis no momento.</p>}
+            {listaEquipamentos.length === 0 && <p className="text-sm text-warning-text">Não há equipamentos disponíveis no momento.</p>}
           </FormField>
         </div>
         <div className="mt-6 flex gap-3 rounded-xl border border-primary/15 bg-success-bg/60 p-4 text-sm text-success-text">
@@ -90,7 +92,7 @@ export default function EmprestimoForm() {
         </div>
         <div className="mt-8 flex flex-col-reverse justify-end gap-3 border-t border-line pt-5 sm:flex-row">
           <Button as={Link} to="/emprestimos" variant="secondary">Cancelar</Button>
-          <Button type="submit" disabled={salvando || equipamentos.data?.length === 0}>{salvando ? 'Registrando...' : 'Registrar'}</Button>
+          <Button type="submit" disabled={salvando || listaEquipamentos.length === 0}>{salvando ? 'Registrando...' : 'Registrar'}</Button>
         </div>
       </form>
     </>

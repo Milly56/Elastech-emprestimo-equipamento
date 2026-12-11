@@ -18,19 +18,20 @@ export default function Emprestimos() {
     () => emprestimosApi.listar({ atrasados: filtro === 'atrasados' }),
     [filtro],
   )
+  const listaEmprestimos = Array.isArray(data) ? data : []
   const rows = useMemo(
     () =>
-      (data ?? []).filter((item) =>
-        `${item.colaborador.nome} ${item.equipamento.nome} ${item.equipamento.patrimonio}`
+      listaEmprestimos.filter((item) =>
+        `${item.colaborador?.nome ?? '-'} ${item.equipamento?.nome ?? '-'} ${item.equipamento?.patrimonio ?? '-'}`
           .toLocaleLowerCase('pt-BR')
           .includes(busca.toLocaleLowerCase('pt-BR')),
       ),
-    [data, busca],
+    [listaEmprestimos, busca],
   )
   const columns = [
     { header: '#', render: (item) => <span className="font-semibold text-primary">#{item.id}</span> },
-    { header: 'Colaborador', render: (item) => <span className="font-semibold">{item.colaborador.nome}</span> },
-    { header: 'Equipamento', render: (item) => item.equipamento.nome },
+    { header: 'Colaborador', render: (item) => <span className="font-semibold">{item.colaborador?.nome ?? '-'}</span> },
+    { header: 'Equipamento', render: (item) => item.equipamento?.nome ?? '-' },
     { header: 'Empréstimo', render: (item) => formatarData(item.dataEmprestimo) },
     { header: 'Previsão', render: (item) => formatarData(item.dataPrevistaDevolucao) },
     { header: 'Status', render: (item) => <StatusBadge emprestimo={item} /> },

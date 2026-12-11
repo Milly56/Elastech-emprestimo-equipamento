@@ -16,17 +16,20 @@ export default function Inicio() {
   const colaboradores = useFetch(colaboradoresApi.listar, [])
   const equipamentos = useFetch(() => equipamentosApi.listar(), [])
   const emprestimos = useFetch(() => emprestimosApi.listar(), [])
+  const listaColaboradores = Array.isArray(colaboradores.data) ? colaboradores.data : []
+  const listaEquipamentos = Array.isArray(equipamentos.data) ? equipamentos.data : []
+  const listaEmprestimos = Array.isArray(emprestimos.data) ? emprestimos.data : []
   const erro = colaboradores.error || equipamentos.error || emprestimos.error
   const carregando = colaboradores.loading || equipamentos.loading || emprestimos.loading
-  const recentes = [...(emprestimos.data ?? [])].sort((a, b) => b.id - a.id).slice(0, 3)
-  const quantidadeAtrasados = (emprestimos.data ?? []).filter(
+  const recentes = [...listaEmprestimos].sort((a, b) => b.id - a.id).slice(0, 3)
+  const quantidadeAtrasados = listaEmprestimos.filter(
     (item) => item.atrasado && !item.dataDevolucao,
   ).length
 
   const colunas = [
     { header: '#', render: (item) => <span className="font-semibold text-primary">#{item.id}</span> },
-    { header: 'Colaborador', render: (item) => <span className="font-semibold">{item.colaborador.nome}</span> },
-    { header: 'Equipamento', render: (item) => item.equipamento.nome },
+    { header: 'Colaborador', render: (item) => <span className="font-semibold">{item.colaborador?.nome ?? '-'}</span> },
+    { header: 'Equipamento', render: (item) => item.equipamento?.nome ?? '-' },
     { header: 'Previsão', render: (item) => formatarData(item.dataPrevistaDevolucao) },
     { header: 'Status', render: (item) => <StatusBadge emprestimo={item} /> },
   ]
@@ -56,9 +59,9 @@ export default function Inicio() {
         </div>
       )}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Resumo">
-        <StatCard label="Colaboradores" value={carregando || colaboradores.error ? '—' : colaboradores.data?.length ?? 0} icon={Users} detail="Pessoas cadastradas" />
-        <StatCard label="Equipamentos" value={carregando || equipamentos.error ? '—' : equipamentos.data?.length ?? 0} icon={Package} detail="Itens no patrimônio" />
-        <StatCard label="Empréstimos" value={carregando || emprestimos.error ? '—' : emprestimos.data?.length ?? 0} icon={ArrowLeftRight} detail="Registros realizados" />
+        <StatCard label="Colaboradores" value={carregando || colaboradores.error ? '—' : listaColaboradores.length} icon={Users} detail="Pessoas cadastradas" />
+        <StatCard label="Equipamentos" value={carregando || equipamentos.error ? '—' : listaEquipamentos.length} icon={Package} detail="Itens no patrimônio" />
+        <StatCard label="Empréstimos" value={carregando || emprestimos.error ? '—' : listaEmprestimos.length} icon={ArrowLeftRight} detail="Registros realizados" />
       </section>
 
       <section className="mt-8 overflow-hidden rounded-2xl border border-line bg-white shadow-card">

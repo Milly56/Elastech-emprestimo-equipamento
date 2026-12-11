@@ -27,12 +27,13 @@ export default function Equipamentos() {
     }),
     [tipo, disponibilidade, chave],
   )
+  const listaEquipamentos = Array.isArray(data) ? data : []
   const rows = useMemo(
     () =>
-      (data ?? []).filter((item) =>
+      listaEquipamentos.filter((item) =>
         `${item.nome} ${item.patrimonio}`.toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR')),
       ),
-    [data, busca],
+    [listaEquipamentos, busca],
   )
   const columns = [
     { header: 'Patrimônio', render: (item) => <span className="font-semibold text-primary">{item.patrimonio}</span> },

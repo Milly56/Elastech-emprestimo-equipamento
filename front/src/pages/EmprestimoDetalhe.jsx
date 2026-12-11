@@ -64,12 +64,14 @@ export default function EmprestimoDetalhe() {
       />
       <section className="max-w-3xl rounded-2xl border border-line bg-white p-5 shadow-card sm:p-8">
         <LinhaDetalhe icon={UserRound} label="Colaborador">
-          <span>{data.colaborador.nome}</span>
-          <span className="mt-1 block font-normal text-muted">{data.colaborador.email}</span>
+          <span>{data.colaborador?.nome ?? '-'}</span>
+          <span className="mt-1 block font-normal text-muted">{data.colaborador?.email ?? '-'}</span>
         </LinhaDetalhe>
         <LinhaDetalhe icon={Package} label="Equipamento">
-          <span>{data.equipamento.nome}</span>
-          <span className="mt-1 block font-normal text-muted">{data.equipamento.patrimonio} · {rotuloTipo(data.equipamento.tipo)}</span>
+          <span>{data.equipamento?.nome ?? '-'}</span>
+          <span className="mt-1 block font-normal text-muted">
+            {data.equipamento?.patrimonio ?? '-'} · {rotuloTipo(data.equipamento?.tipo)}
+          </span>
         </LinhaDetalhe>
         <LinhaDetalhe icon={CalendarDays} label="Empréstimo">
           {formatarData(data.dataEmprestimo)}
