@@ -1,0 +1,6 @@
+export default function formatarData(data) {
+  if (!data) return '-'
+  const [ano, mes, dia] = data.slice(0, 10).split('-')
+  if (!ano || !mes || !dia) return '-'
+  return `${dia}/${mes}/${ano}`
+}
